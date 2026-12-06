@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El cubo · Figurarium</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<style>
+  :root{--navy:#14306b;--ink:#1c2740;--muted:#5b6782;--orange:#f39a1e;--ochre:#b4610a;--bg:#f6f7fb;--acento:#5c9a2e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{display:flex;flex-direction:column}
+  header{padding:16px 18px 6px}
+  .brand{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ochre)}
+  h1{font-size:clamp(28px,8vw,40px);color:var(--navy);margin-top:4px;line-height:1.1}
+  .meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .acento{width:56px;height:4px;border-radius:2px;background:var(--acento);margin-top:8px}
+  model-viewer{flex:1;width:100%;min-height:62vh;--poster-color:transparent;background:radial-gradient(ellipse at 50% 45%,#ffffff 0%,var(--bg) 70%)}
+  .ar-btn{position:absolute;right:12px;bottom:18px;background:var(--orange);color:#fff;border:none;border-radius:999px;padding:14px 22px;font:700 16px system-ui,sans-serif;box-shadow:0 6px 18px rgba(243,154,30,.4);cursor:pointer;white-space:nowrap}
+  .net-btn{position:absolute;right:12px;bottom:80px;z-index:5;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:11px 18px;font:700 15px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+  .net-btn.on{background:var(--navy);color:#fff}
+  .ctrl{position:absolute;left:12px;bottom:14px;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:5px;z-index:5}
+  .ctrl button{width:44px;height:44px;border-radius:50%;border:none;background:rgba(20,48,107,.88);color:#fff;font:700 18px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;touch-action:manipulation}
+  .ctrl button.play{background:var(--orange)}
+  .ctrl .e{visibility:hidden}
+  section{padding:14px 18px 26px;max-width:640px;margin:0 auto;line-height:1.5;font-size:15px}
+  section h2{font-size:15px;color:var(--navy);margin:14px 0 4px}
+  .preg{background:#eef1f8;border-radius:14px;padding:12px 14px;margin-top:16px}
+  .preg b{display:block;font-size:12px;letter-spacing:.14em;color:var(--ochre);margin-bottom:4px}
+  .help{font-size:13px;color:var(--muted);background:#fff;border-radius:12px;padding:10px 12px;margin-top:12px}
+  a.volver{display:inline-block;margin-top:14px;font-size:14px;color:var(--navy)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">SALA · ANTIGÜEDAD · PIEZA 2 DE 6</div>
+  <h1>El cubo</h1>
+  <div class="meta">Sólidos platónicos · Platón, hacia 360 a.C.</div>
+  <div class="acento"></div>
+</header>
+
+<model-viewer id="mv" src="cubo.glb" alt="El cubo en 3D, con aristas blancas"
+  ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+  camera-controls min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 180deg auto"
+  autoplay animation-name="Girar" touch-action="pan-y" shadow-intensity="0.5" exposure="1.05" camera-orbit="35deg 62deg auto" field-of-view="40deg">
+  <div class="ctrl">
+    <span class="e"></span><button data-r="0,-30" aria-label="Voltear hacia arriba">↑</button><span class="e"></span>
+    <button data-r="-30,0" aria-label="Girar a la izquierda">←</button><button class="play" id="pp" aria-label="Pausar o girar">❚❚</button><button data-r="30,0" aria-label="Girar a la derecha">→</button>
+    <span class="e"></span><button data-r="0,30" aria-label="Voltear hacia abajo">↓</button><button id="rs" aria-label="Volver a la posición inicial">⟲</button>
+  </div>
+  <button class="net-btn" id="net" aria-label="Desplegar o armar el sólido">Desplegar</button>
+  <button slot="ar-button" class="ar-btn">Ver en mi mesa</button>
+</model-viewer>
+
+<section>
+  <h2>Explora</h2>
+  <p>Gíralo con los botones o con el dedo. Cuenta sus caras, sus vértices y sus aristas, y anótalos en tu hoja. Toca <b>Desplegar</b> para abrirlo sobre la mesa y ver su desarrollo plano; toca <b>Armar</b> para cerrarlo.</p>
+  <h2>Un poco de historia</h2>
+  <p>Platón relacionó el cubo con la tierra, porque es el sólido más estable cuando se apoya en una cara.</p>
+  <h2>Dato curioso</h2>
+  <p>Los cristales de sal de mesa crecen con forma de cubo. Con una lupa se pueden ver.</p>
+  <div class="preg"><b>PREGUNTA PARA TI</b>Dibuja dos desarrollos planos distintos que, al doblarse, formen un cubo. ¿Hay alguna forma de acomodar los cuadrados que no funcione?</div>
+  <div class="help" id="help">Toca <b>Ver en mi mesa</b> y apunta la cámara a una mesa. En iPhone se abre el visor de realidad aumentada de Apple.</div>
+  <a class="volver" href="./">← Volver al museo</a>
+</section>
+
+<script>
+  (function(){
+    const mv=document.getElementById('mv'), pp=document.getElementById('pp'), net=document.getElementById('net');
+    let yaw=0, pitch=0, abierto=false, ocupado=false;
+    mv.addEventListener('load',()=>{
+      if(!mv.canActivateAR){document.getElementById('help').textContent='Este dispositivo no admite realidad aumentada. Abre esta página desde un celular para ver el sólido sobre tu mesa. Aquí puedes girarlo con el dedo o el ratón.';}
+    });
+    const apply=()=>{mv.orientation=`0deg ${pitch}deg ${yaw}deg`;};
+    const setPlay=(on)=>{ if(on){mv.play();pp.textContent='❚❚';} else {mv.pause();pp.textContent='▶';} };
+    const reencuadre=()=>{ if(mv.updateFraming) mv.updateFraming(); };
+    function desplegar(){
+      if(ocupado) return; ocupado=true; abierto=true;
+      net.textContent='Armar'; net.classList.add('on');
+      mv.animationName='Desplegar'; mv.currentTime=0; mv.play({repetitions:1}); pp.textContent='❚❚';
+      setTimeout(()=>{reencuadre(); ocupado=false;},2600);
+    }
+    function armar(){
+      if(ocupado) return; ocupado=true; abierto=false;
+      net.textContent='Desplegar'; net.classList.remove('on');
+      mv.animationName='Plegar'; mv.currentTime=0; mv.play({repetitions:1});
+      setTimeout(()=>{mv.animationName='Girar'; mv.currentTime=0; setPlay(true); reencuadre(); ocupado=false;},2600);
+    }
+    net.addEventListener('click',e=>{e.stopPropagation(); abierto?armar():desplegar();});
+    pp.addEventListener('click',e=>{e.stopPropagation(); if(abierto) return; setPlay(mv.paused);});
+    document.querySelectorAll('.ctrl [data-r]').forEach(b=>b.addEventListener('click',e=>{
+      e.stopPropagation(); if(!abierto) setPlay(false);
+      const [dy,dp]=b.dataset.r.split(',').map(Number);
+      if(dy){yaw+=dy;} else {pitch+=dp;}
+      apply();
+    }));
+    document.getElementById('rs').addEventListener('click',e=>{
+      e.stopPropagation(); yaw=pitch=0; apply();
+      if(abierto){armar();} else {mv.currentTime=0; setPlay(true);}
+    });
+  })();
+</script>
+</body>
+</html>
